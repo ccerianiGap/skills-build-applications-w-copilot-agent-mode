@@ -5,14 +5,14 @@ import { seed } from '../src/scripts/seed.js';
 import { Activity, Team, User, Workout } from '../src/models/index.js';
 
 describe('OctoFit data contract', () => {
-  it('requires meaningful user identity and goals', async () => {
+  it('requires meaningful user identity and goals.', async () => {
     const user = new User({});
     const error = user.validateSync();
     expect(error?.errors.name).toBeDefined();
     expect(error?.errors.email).toBeDefined();
     expect(error?.errors.fitnessGoal).toBeDefined();
   });
-  it('requires teams to have a name, mascot, and members array', () => {
+  it('requires teams to have a name, mascot, and members array.', () => {
     const team = new Team({ name: 'Octocats', mascot: 'Mona', members: [] });
     expect(team.validateSync()).toBeUndefined();
     const defaulted = new Team({ name: 'Robocats', mascot: 'Hubot' });
